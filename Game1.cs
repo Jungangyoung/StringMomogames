@@ -15,7 +15,7 @@ namespace Karrot
         Texture2D backgroundSprite;
         SpriteFont gameFont;
         Vector2 targetPosition = new Vector2(500, 200);
-        const int targetRadius = 45;
+        const int targetRadius = 64;
 
         MouseState mState;
         bool mReleased = true;
@@ -39,9 +39,9 @@ namespace Karrot
         {
             _spriteBatch = new SpriteBatch(GraphicsDevice);
 
-            targetSprite = Content.Load<Texture2D>("target");
+            targetSprite = Content.Load<Texture2D>("b");
             crosshairsSprite = Content.Load<Texture2D>("crosshairs");
-            backgroundSprite = Content.Load<Texture2D>("sky");
+            backgroundSprite = Content.Load<Texture2D>("hey");
             gameFont = Content.Load<SpriteFont>("galleryFont");
         }
 
@@ -85,9 +85,10 @@ namespace Karrot
             _spriteBatch.Begin();
      
             _spriteBatch.Draw(backgroundSprite, new Vector2(0, 0), Color.White);
-            _spriteBatch.Draw(targetSprite, new Vector2(targetPosition.X - targetRadius, targetPosition.Y - targetRadius), Color.White);
+            
+            _spriteBatch.DrawString(gameFont, score.ToString() + " Hallo", new Vector2(350, 100), Color.White);
 
-            _spriteBatch.DrawString(gameFont, score.ToString() + " Hallo", new Vector2(300, 100), Color.White);
+            _spriteBatch.Draw(targetSprite, new Vector2(targetPosition.X - targetRadius, targetPosition.Y - targetRadius), Color.White);
 
             _spriteBatch.End();
 
