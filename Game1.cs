@@ -18,6 +18,8 @@ namespace Karrot
         const int targetRadius = 64;
 
         MouseState mState;
+        public new bool IsMouseVisible = false;
+        Vector2 mOffset = new Vector2(-20, -20);
         bool mReleased = true;
         int score = 0;
 
@@ -89,6 +91,8 @@ namespace Karrot
             _spriteBatch.DrawString(gameFont, score.ToString() + " Hallo", new Vector2(350, 100), Color.White);
 
             _spriteBatch.Draw(targetSprite, new Vector2(targetPosition.X - targetRadius, targetPosition.Y - targetRadius), Color.White);
+
+            _spriteBatch.Draw(crosshairsSprite, mState.Position.ToVector2() + mOffset, Color.White);
 
             _spriteBatch.End();
 
